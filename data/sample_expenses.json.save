@@ -1,0 +1,32 @@
+[
+  {
+    "event_id": "EXP001",
+    "employee_id": "EMP101",
+    "employee_name": "Rahul Sharma",
+    "category": "Travel",
+    "amount": 8000,
+    "currency": "INR",
+    "description": "Business travel expense",
+    "expense_date": "2026-12-10"
+  },
+  {
+    "event_id": "EXP002",
+    "employee_id": "EMP102",
+    "employee_name": "Priya Patel",
+    "category": "Equipment",
+    "amount": 25000,
+    "currency": "INR",
+    "description": "Laptop purchase for office work",
+    "expense_date": "2026-12-10"
+  },
+  {
+    "event_id": "EXP003",
+    "employee_id": "EMP103",
+    "employee_name": "Amit Shah",
+    "category": "Food",
+    "amount": -500,
+    "currency": "INR",
+    "description": "Invalid negative expense amount",
+    "expense_date": "2026-12-10"
+  }
+]
