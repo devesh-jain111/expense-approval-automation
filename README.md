@@ -65,7 +65,7 @@ expense-approval-automation/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/devesh-jain111/expense-approval-automation
 cd expense-approval-automation
 ```
 
