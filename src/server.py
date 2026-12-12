@@ -4,7 +4,11 @@ from flask import Flask, jsonify, render_template, request
 
 from src.workflow import process_expense
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    template_folder="../templates",
+    static_folder="../static"
+)
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
 
 
