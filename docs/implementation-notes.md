@@ -112,6 +112,34 @@ The ₹10,000 threshold is an assumption for this prototype.
 - No real external service or payment execution.
 - Approval remains pending for human review.
 
+## Day 3 – Security Inspection and Final Preparation
 
+### Security Inspection
 
+- Verified that `venv/`, `.env`, Python cache files, and execution logs are excluded through `.gitignore`.
+- Confirmed that `logs/execution.jsonl` and `.env` are ignored by Git.
+- Confirmed that no log files or `.env` files are tracked in the repository.
+- Scanned project files for common secret patterns such as passwords, API keys, secrets, and access tokens.
+- No matching secret patterns were found.
 
+### Execution Log Inspection
+
+Inspected the execution log containing 11 records:
+
+- SUCCESS: 8 records
+- REJECTED: 1 record
+- ERROR: 2 records
+
+The ERROR records represent simulated connector failures. Failure and recovery behavior was verified through automated tests.
+
+### Documentation
+
+- Created the README with project overview, approval rules, features, technology stack, setup instructions, testing instructions, and safety limitations.
+- Confirmed that the project uses Python standard-library modules and requires no additional third-party dependencies.
+
+### Safety
+
+- The project uses synthetic expense data.
+- The approval connector is simulated.
+- No real company system or payment service is connected.
+- No actual external financial action is performed.
