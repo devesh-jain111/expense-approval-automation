@@ -41,7 +41,7 @@ def submit_expense():
         return jsonify(result), 400
 
     if workflow_status == "ERROR":
-        return jsonify(result), 503
+        return jsonify(result), 502
 
     return jsonify({
         "status": "SUCCESS",
