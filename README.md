@@ -1,122 +1,87 @@
 # Expense Approval Routing System
 
-A Python-based prototype that automatically routes employee expense requests to the appropriate approver based on expense amount.
+A Python + Flask prototype that routes employee expense requests to the appropriate approver based on amount. The browser dashboard uses the same Python workflow and mock connector as the command-line prototype.
 
-## Project Overview
+## Live prototype
 
-This project demonstrates an automated expense approval workflow using synthetic data and a simulated connector. It does not connect to any real company system or perform actual payments.
+Deploy this repository to Render using the included `render.yaml`. After deployment, add the public URL here.
 
-## Approval Rules
+## Approval rules
 
-| Expense Amount | Assigned Approver  |
-| -------------- | ------------------ |
-| ₹1 – ₹10,000   | Department Manager |
-| Above ₹10,000  | Finance Head       |
+| Expense amount | Assigned approver |
+|---|---|
+| ₹1–₹10,000 | Department Manager |
+| Above ₹10,000 | Finance Head |
+| Invalid input | Rejected |
 
-All approval requests remain in **PENDING** status until a human approves them.
+All valid requests remain **PENDING** for human review. The prototype never approves an expense or initiates a payment.
 
 ## Features
 
-- Expense input using a JSON file.
-- Input validation.
-- Data transformation and normalization.
-- Automatic approval routing.
-- Simulated approval connector.
-- Bounded retry mechanism (maximum 3 attempts).
-- Execution logging in JSON Lines format.
-- Error handling and invalid-event rejection.
-- Unit tests for normal, invalid, failure, and recovery scenarios.
+- Responsive browser-based expense submission dashboard.
+- Quick sample scenarios for manager, finance, and invalid expenses.
+- Input validation and data normalization.
+- Threshold-based approval routing.
+- Simulated approval connector, bounded retries, and JSONL execution logging.
+- Health-check endpoint for hosting.
+- Automated unit tests for workflow and web endpoints.
 
-## Technology Stack
+## Technology stack
 
 - Python 3
-- JSON
-- unittest
-- Git
+- Flask
+- Gunicorn (production WSGI server)
+- HTML, CSS, JavaScript
+- JSON and Python unittest
+- Render (deployment target)
 
-## Project Structure
-
-```text
-expense-approval-automation/
-├── data/
-│   └── sample_expenses.json
-├── docs/
-│   ├── architecture.md
-│   └── implementation-notes.md
-├── logs/
-├── src/
-│   ├── approval.py
-│   ├── config.py
-│   ├── logger.py
-│   ├── mock_connector.py
-│   ├── router.py
-│   ├── run_samples.py
-│   ├── server.py
-│   ├── transformer.py
-│   ├── validator.py
-│   └── workflow.py
-├── tests/
-├── requirements.txt
-└── README.md
-```
-
-## Setup Instructions
-
-### 1. Clone the repository
+## Run locally
 
 ```bash
 git clone https://github.com/devesh-jain111/expense-approval-automation
 cd expense-approval-automation
-```
-
-### 2. Create a virtual environment
-
-```bash
 python3 -m venv venv
 source venv/bin/activate
-```
-
-### 3. Install dependencies
-
-```bash
 pip install -r requirements.txt
+python -m src.server
 ```
 
-### 4. Run the unit tests
+Open http://127.0.0.1:8000.
+
+## Run tests and command-line samples
 
 ```bash
 python -m unittest discover -s tests -v
-```
-
-### 5. Run the sample workflow
-
-```bash
 python -m src.run_samples
 ```
 
-## Execution Logging
+## API
 
-Execution records are stored locally in:
+- `GET /` — browser dashboard
+- `GET /health` — hosting health check
+- `POST /api/expenses` — accepts an expense JSON object and returns the workflow result
 
-```text
-logs/execution.jsonl
-```
+Required JSON fields: `event_id`, `employee_id`, `employee_name`, `category`, `amount`, `currency`, `description`, and `expense_date` (YYYY-MM-DD).
 
-The log records successful executions, rejected inputs, and simulated connector failures.
+## Deploy to Render
 
-## Safety and Limitations
+1. Push the repository to GitHub.
+2. Sign in to Render and choose **New → Blueprint**.
+3. Connect `devesh-jain111/expense-approval-automation`.
+4. Render reads `render.yaml` and creates the Python web service.
+5. Wait for the deploy to finish, then open the `.onrender.com` URL.
+6. Confirm the homepage loads and append `/health` to verify the service reports `healthy`.
 
-- Uses fictional employee and expense information.
-- Uses a mock approval connector only.
-- Does not connect to real financial or company systems.
-- Does not execute payments.
-- Human approval is required before any actual external action.
-- Retry attempts are limited to prevent endless retries.
+The Render service uses `pip install -r requirements.txt` and `gunicorn src.server:app`. Render supplies the runtime `PORT`.
 
-## Testing
+## Repeated submissions
 
-The project includes automated unit tests covering validation, transformation, routing, logging, connector behavior, retry handling, and error recovery.
+Each submission is processed as a separate expense event and written to the execution log. The prototype does not claim durable duplicate suppression or idempotency across restarts.
 
-## Project Status
+## Safety and limitations
 
-Developed as a three-day AI Automation technical assessment project.
+- Synthetic/demo information only.
+- Mock approval connector only; no real company systems, email, payment rails, or finance APIs.
+- Approval remains pending for a human decision.
+- Connector retries are bounded to three attempts.
+- Render's local filesystem may be ephemeral; logs are demonstration output, not durable audit storage.
