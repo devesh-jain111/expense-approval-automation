@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Expense approval routing prototype">
+<title>ExpenseFlow | Approval Routing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="app-shell">
+<aside class="sidebar"><a class="brand" href="/"><span class="brand-mark">E</span><span>expense<span class="brand-light">flow</span></span></a>
+<div class="workspace-label">WORKSPACE</div><a class="nav-item active" href="/">▦ &nbsp; Overview</a><a class="nav-item" href="#submit-panel">＋ &nbsp; New expense</a>
+<div class="sidebar-bottom"><div class="secure-card"><span class="secure-icon">✓</span><strong>Demo environment</strong><p>Sample data only. No real payments or company systems are connected.</p></div>
+<div class="profile"><div class="avatar">EA</div><div><strong>Expense Admin</strong><small>Prototype workspace</small></div></div></div></aside>
+<main class="main-content"><header class="topbar"><div><div class="eyebrow">WORKSPACE / OVERVIEW</div><h1>Expense overview</h1><p class="subtitle">Submit an expense and let the workflow find the right approver.</p></div><div class="topbar-right"><span class="live-dot"></span> Workflow ready <span class="version">v1.0</span></div></header>
+<section class="stats-grid"><article class="stat-card"><div class="stat-top"><span>MANAGER APPROVAL</span><span class="stat-icon purple">↗</span></div><div class="stat-value">₹1 – ₹10,000</div><div class="stat-foot">Department Manager</div></article>
+<article class="stat-card"><div class="stat-top"><span>FINANCE APPROVAL</span><span class="stat-icon blue">⌁</span></div><div class="stat-value">Above ₹10,000</div><div class="stat-foot">Finance Head</div></article>
+<article class="stat-card"><div class="stat-top"><span>APPROVAL STATUS</span><span class="stat-icon green">✓</span></div><div class="stat-value">Human review</div><div class="stat-foot">All valid requests stay pending</div></article></section>
+<section class="content-grid"><article class="panel form-panel" id="submit-panel"><div class="panel-heading"><div><div class="eyebrow">NEW REQUEST</div><h2>Submit an expense</h2><p>Enter the details below to start the approval workflow.</p></div><span class="step-badge">01 / INPUT</span></div>
+<div class="sample-row"><span>Try a sample</span><button type="button" class="sample-btn" data-sample="manager">₹8,000 Manager</button><button type="button" class="sample-btn" data-sample="finance">₹25,000 Finance</button><button type="button" class="sample-btn danger-sample" data-sample="invalid">Invalid</button></div>
+<form id="expense-form"><div class="field-grid">
+<label>Event ID<input name="event_id" id="event_id" required maxlength="40" placeholder="e.g. EXP004"></label>
+<label>Employee ID<input name="employee_id" id="employee_id" required maxlength="40" placeholder="e.g. EMP104"></label>
+<label class="full">Employee name<input name="employee_name" id="employee_name" required maxlength="100" placeholder="Enter employee name"></label>
+<label>Expense category<select name="category" id="category" required><option value="">Select category</option><option>Travel</option><option>Equipment</option><option>Food</option><option>Accommodation</option><option>Software</option><option>Other</option></select></label>
+<label>Amount (INR)<div class="amount-input"><span>₹</span><input name="amount" id="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></div></label>
+<label>Expense date<input name="expense_date" id="expense_date" type="date" required></label>
+<label>Currency<select name="currency" id="currency"><option value="INR">INR – Indian Rupee</option></select></label>
+<label class="full">Description<textarea name="description" id="description" rows="3" required maxlength="300" placeholder="Briefly describe the business expense..."></textarea></label></div>
+<div class="form-actions"><span class="form-note">▣ Your submission is processed in a simulated environment.</span><button class="submit-btn" type="submit" id="submit-btn">Run approval workflow <span>→</span></button></div></form>
+<div id="result" class="result-box" role="status" aria-live="polite" hidden></div></article>
+<aside class="panel workflow-panel"><div class="panel-heading compact"><div><div class="eyebrow">AUTOMATION</div><h2>Workflow path</h2><p>Every submission follows these steps.</p></div></div>
+<div class="workflow-list"><div class="workflow-step"><span class="flow-number">01</span><div><strong>Input received</strong><small>Expense details submitted</small></div><span class="flow-check">✓</span></div><div class="flow-line"></div>
+<div class="workflow-step"><span class="flow-number">02</span><div><strong>Validation</strong><small>Required fields and amount checked</small></div><span class="flow-check">✓</span></div><div class="flow-line"></div>
+<div class="workflow-step"><span class="flow-number">03</span><div><strong>Transformation</strong><small>Data normalized and formatted</small></div><span class="flow-check">✓</span></div><div class="flow-line"></div>
+<div class="workflow-step"><span class="flow-number">04</span><div><strong>Approval routing</strong><small>Approver selected by threshold</small></div><span class="flow-check">✓</span></div><div class="flow-line"></div>
+<div class="workflow-step"><span class="flow-number">05</span><div><strong>Mock connector & log</strong><small>Decision recorded for review</small></div><span class="flow-check">✓</span></div></div>
+<div class="human-note"><span>✦</span><div><strong>Human approval required</strong><p>The system routes requests only. It never approves expenses or initiates payments automatically.</p></div></div></aside></section>
+<footer>ExpenseFlow Prototype <span>Built for AUTO-013 · Python + Flask</span></footer></main></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script></body></html>
